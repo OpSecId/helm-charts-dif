@@ -268,12 +268,12 @@ jobs:
                   --body "$pr_body"
                 echo "✅ Updated PR #${existing_pr_number}"
               else
+                # Optional: add --label "release-pr" once that label exists in the repo
                 gh pr create \
                   --head "${branch}" \
                   --base main \
                   --title "release(${chart}): v${next_version}" \
-                  --body "$pr_body" \
-                  --label "release-pr"
+                  --body "$pr_body"
                 echo "✅ Created new PR"
               fi
 
